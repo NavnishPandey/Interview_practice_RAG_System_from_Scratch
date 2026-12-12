@@ -1,0 +1,141 @@
+{
+    "session_id": "20261211_214828",
+    "status": "COMPLETED",
+    "start_time": "2026-12-11T21:48:34.507588",
+    "end_time": "2026-12-11T21:50:36.091031",
+    "max_questions": 10,
+    "questions_asked": 5,
+    "covered_topics": [
+        "Retrieval-Augmented Generation (RAG) and LLM Optimization",
+        "Machine Learning Pipelines and Data Preprocessing",
+        "Generative AI and LLM Implementation",
+        "CI/CD Pipelines and Deployment"
+    ],
+    "remaining_topics": [
+        "Python",
+        "Generative AI",
+        "Large Language Models (LLMs)",
+        "Retrieval Augmented Generation (RAG)",
+        "Algorithm Design",
+        "Machine Learning Pipelines",
+        "Data Preprocessing",
+        "CI/CD Pipelines",
+        "Vector Databases"
+    ],
+    "average_score": 0.0,
+    "interview_history": [
+        {
+            "question_number": 1,
+            "question": "In your recent work with RAG-based AI agents, you utilized LangChain and ChromaDB to build retrieval-augmented workflows. Given our focus on GenAI for vehicle functions, how would you optimize the retrieval process if you were tasked with building a RAG system that needs to query highly specific, real-time vehicle sensor data or technical documentation, and what strategies would you use to handle potential hallucinations in that context?",
+            "topic": "Retrieval-Augmented Generation (RAG) and LLM Optimization",
+            "answer": "first I would choose the",
+            "evaluation": {
+                "scores": {
+                    "technical_correctness": 0,
+                    "completeness": 0,
+                    "practical_understanding": 0,
+                    "communication_clarity": 0
+                },
+                "overall_score": 0,
+                "strengths": [],
+                "missing_concepts": [
+                    "Hybrid search (combining vector search with keyword/metadata filtering for technical docs)",
+                    "Real-time data handling (e.g., function calling or tool use to fetch live sensor data rather than relying on static vector stores)",
+                    "RAG evaluation frameworks (e.g., RAGAS, TruLens) to measure hallucination/faithfulness",
+                    "Prompt engineering strategies (e.g., Chain-of-Thought, self-correction, or 'I don't know' instructions)",
+                    "Context window management and chunking strategies for technical documentation"
+                ],
+                "technical_mistakes": [],
+                "improved_answer": "To optimize RAG for vehicle sensor data and technical documentation, I would implement a hybrid approach. First, for technical documentation, I would use a hybrid search strategy (combining vector similarity with BM25 keyword search) to ensure high precision for specific error codes or part numbers. For real-time sensor data, I would avoid static indexing; instead, I would implement a 'Tool-Use' or 'Function Calling' pattern where the LLM is given access to an API that queries the live vehicle telemetry directly. To mitigate hallucinations, I would implement a multi-step verification process: 1) Enforce strict system prompts requiring the model to cite sources, 2) Use a 'Self-Correction' loop where the model evaluates its own answer against the retrieved context, and 3) Implement a fallback mechanism where the system returns a 'Data Unavailable' response if the confidence score of the retrieved context is below a set threshold.",
+                "follow_up_recommendation": "FOLLOW_UP",
+                "feedback": "The candidate provided an incomplete answer, effectively stopping after the first few words. Given the candidate's CV mentions experience with RAG, LangChain, and ChromaDB, this was a significant missed opportunity to demonstrate their practical knowledge. To succeed in this interview, the candidate must be prepared to articulate architectural decisions (like hybrid search vs. tool use) and validation strategies for high-stakes environments like automotive systems."
+            },
+            "timestamp": "2026-12-11T21:49:25.995308"
+        },
+        {
+            "question_number": 2,
+            "question": "In your experience at HERE Technologies, you worked with large-scale time-series sensor data. When building machine learning pipelines for vehicle functions, how do you handle data quality issues—such as missing timestamps or sensor noise—before feeding that data into a model, and what specific Python libraries or techniques do you rely on to ensure the pipeline remains scalable?",
+            "topic": "Machine Learning Pipelines and Data Preprocessing",
+            "answer": "yeah that is a met",
+            "evaluation": {
+                "scores": {
+                    "technical_correctness": 0,
+                    "completeness": 0,
+                    "practical_understanding": 0,
+                    "communication_clarity": 0
+                },
+                "overall_score": 0,
+                "strengths": [],
+                "missing_concepts": [
+                    "Handling of missing timestamps (e.g., interpolation, resampling, or dropping)",
+                    "Sensor noise reduction techniques (e.g., Kalman filters, moving averages, or low-pass filters)",
+                    "Scalability strategies (e.g., Dask, PySpark, or chunked processing for large datasets)",
+                    "Data validation frameworks (e.g., Great Expectations or Pydantic)"
+                ],
+                "technical_mistakes": [],
+                "improved_answer": "In my experience at HERE Technologies, handling large-scale sensor data required a robust, scalable approach. For missing timestamps, I typically use Pandas' `resample` and `interpolate` methods to ensure a uniform frequency, which is critical for time-series models. For sensor noise, I apply signal processing techniques like moving averages or Savitzky-Golay filters to smooth the data without losing essential trends. To ensure scalability, I avoid loading entire datasets into memory; instead, I use Dask or process data in chunks using generators. I also implement automated data validation checks using libraries like Great Expectations to catch anomalies early in the pipeline, ensuring that only high-quality data reaches the training stage.",
+                "follow_up_recommendation": "FOLLOW_UP",
+                "feedback": "The candidate provided no answer to the question. Given the candidate's CV explicitly mentions experience with 'timestamp interpolation' and 'processing large-scale time series data' at HERE Technologies, this is a significant failure to communicate relevant professional experience during the interview."
+            },
+            "timestamp": "2026-12-11T21:49:36.734078"
+        },
+        {
+            "question_number": 3,
+            "question": "Moving away from data preprocessing, your CV highlights experience fine-tuning BERT models for sentiment analysis and working with LangChain. Given our focus on GenAI for vehicle functions, could you walk me through the architectural considerations you prioritize when fine-tuning a pre-trained LLM for a specific domain-heavy task versus using a RAG-based approach?",
+            "topic": "Generative AI and LLM Implementation",
+            "answer": "best retrieval mechanism",
+            "evaluation": {
+                "scores": {
+                    "technical_correctness": 1,
+                    "completeness": 0,
+                    "practical_understanding": 0,
+                    "communication_clarity": 0
+                },
+                "overall_score": 0,
+                "strengths": [],
+                "missing_concepts": [
+                    "Comparison between Fine-tuning (weights adjustment) and RAG (context injection).",
+                    "Trade-offs regarding data freshness, hallucination mitigation, and computational cost.",
+                    "Domain-specific architectural considerations (e.g., latency in vehicle functions, data privacy).",
+                    "Evaluation strategies for both approaches."
+                ],
+                "technical_mistakes": [
+                    "The candidate provided a three-word phrase ('best retrieval mechanism') that does not address the architectural comparison requested."
+                ],
+                "improved_answer": "When deciding between fine-tuning and RAG for vehicle functions, I consider three main factors: knowledge requirements, latency, and data privacy. Fine-tuning is best for teaching the model new behaviors, styles, or specialized domain terminology by updating model weights. However, it is static and prone to hallucinations. RAG is superior for domain-heavy tasks requiring access to real-time, proprietary, or large-scale technical documentation, as it grounds the model in retrieved context, reducing hallucinations and allowing for easy updates to the knowledge base. For vehicle functions, I would prioritize RAG for diagnostic or manual-based queries to ensure accuracy and traceability, while potentially using fine-tuning if the model needs to adopt a specific, consistent interaction style or handle highly specialized sensor-data patterns that aren't easily represented in text.",
+                "follow_up_recommendation": "FOLLOW_UP",
+                "feedback": "The candidate's response was insufficient. Providing a three-word answer to a complex architectural question fails to demonstrate the technical depth expected for an internship role involving GenAI algorithms. The candidate has relevant experience listed on their CV, but failed to articulate any of that knowledge during the interview. I recommend asking a follow-up question to see if they can elaborate on the trade-offs between RAG and fine-tuning, or if the initial failure was due to a misunderstanding of the question format."
+            },
+            "timestamp": "2026-12-11T21:49:47.921320"
+        },
+        {
+            "question_number": 4,
+            "question": "I'd like to give you another chance to elaborate on that previous question. When building GenAI solutions for vehicle functions, what are the specific trade-offs you consider between fine-tuning a model versus using a RAG-based approach, particularly regarding data freshness, hallucination mitigation, and the computational constraints of an in-vehicle or cloud-based environment?",
+            "topic": "Generative AI and LLM Implementation",
+            "answer": "next question",
+            "evaluation": {
+                "scores": {
+                    "technical_correctness": 0,
+                    "completeness": 0,
+                    "practical_understanding": 0,
+                    "communication_clarity": 0
+                },
+                "overall_score": 0,
+                "strengths": [],
+                "missing_concepts": [
+                    "Data freshness (RAG vs. Fine-tuning)",
+                    "Hallucination mitigation strategies",
+                    "Computational constraints (Edge/In-vehicle vs. Cloud)",
+                    "Latency and bandwidth considerations for automotive environments"
+                ],
+                "technical_mistakes": [
+                    "The candidate provided no technical content, effectively declining to answer the question."
+                ],
+                "improved_answer": "For vehicle functions, RAG is generally preferred for data freshness and hallucination mitigation, as it grounds the model in real-time vehicle manuals or diagnostic logs without requiring expensive retraining. Fine-tuning is better suited for adapting the model's tone or specific domain-language patterns. Regarding constraints, in-vehicle deployment requires quantized, smaller models (SLMs) to manage memory and compute, whereas RAG allows us to keep the heavy retrieval logic in the cloud or a local edge server, reducing the on-device compute burden.",
+                "follow_up_recommendation": "FOLLOW_UP",
+                "feedback": "The candidate failed to provide an answer to the question, stating 'next question' instead. As an interviewer, this is a non-response. Given the candidate's CV shows experience with RAG and LLMs, they should have been able to discuss the trade-offs between grounding (RAG) and behavioral adaptation (fine-tuning) in the context of automotive constraints."
+            },
+            "timestamp": "2026-12-11T21:50:02.040525"
+        }
+    ]
+}

@@ -1,0 +1,56 @@
+{
+    "session_id": "20261211_220711",
+    "status": "COMPLETED",
+    "start_time": "2026-12-11T22:07:44.309943",
+    "end_time": "2026-12-11T22:08:56.769420",
+    "max_questions": 10,
+    "questions_asked": 2,
+    "covered_topics": [
+        "Retrieval-Augmented Generation (RAG) and LLM Optimization",
+        "Machine Learning Pipelines and Data Preprocessing"
+    ],
+    "remaining_topics": [
+        "Python",
+        "Generative AI",
+        "Large Language Models (LLMs)",
+        "Retrieval Augmented Generation (RAG)",
+        "Algorithm Design",
+        "Machine Learning Pipelines",
+        "CI/CD Pipelines",
+        "Data Preprocessing"
+    ],
+    "average_score": 1.5,
+    "interview_history": [
+        {
+            "question_number": 1,
+            "question": "In your recent work with RAG-based AI agents, you utilized LangChain and ChromaDB to build retrieval-augmented workflows. Given our focus on GenAI for vehicle functions, how would you optimize the retrieval process if you were tasked with building a RAG system that needs to query highly specific, real-time vehicle sensor data or technical documentation, and what strategies would you use to handle potential hallucinations in that context?",
+            "topic": "Retrieval-Augmented Generation (RAG) and LLM Optimization",
+            "answer": "to control the hallucinations I would give the proper system from mentioning like this is the restriction which you should follow and yeah",
+            "evaluation": {
+                "scores": {
+                    "technical_correctness": 2,
+                    "completeness": 1,
+                    "practical_understanding": 1,
+                    "communication_clarity": 2
+                },
+                "overall_score": 1.5,
+                "strengths": [
+                    "The candidate correctly identified that system prompts (instructions) are a mechanism for controlling model behavior."
+                ],
+                "missing_concepts": [
+                    "Retrieval optimization: Hybrid search (keyword + semantic), re-ranking (Cross-Encoders), query expansion/rewriting, and metadata filtering.",
+                    "Handling real-time data: The candidate failed to address how to handle time-series sensor data (e.g., windowing, summarization, or tool-use/function calling).",
+                    "Hallucination mitigation: Citation/grounding, self-correction loops, confidence thresholds, and 'I don't know' triggers.",
+                    "Architecture: No mention of how to bridge the gap between static documentation and dynamic sensor streams."
+                ],
+                "technical_mistakes": [
+                    "The candidate's answer was overly simplistic, suggesting that a system prompt alone is sufficient to prevent hallucinations in a complex RAG system involving real-time sensor data."
+                ],
+                "improved_answer": "To optimize retrieval for vehicle sensor data and technical docs, I would implement a hybrid approach. First, for technical documentation, I would use hybrid search (combining vector similarity with BM25 keyword search) and a re-ranking step using a Cross-Encoder to ensure high precision. For real-time sensor data, I would avoid embedding raw time-series data directly; instead, I would use a tool-use/function-calling pattern where the LLM queries a structured database (SQL/Time-series DB) to fetch specific metrics. To mitigate hallucinations, I would implement 'grounding' by requiring the model to cite specific document IDs or sensor timestamps. I would also add a verification step where the model is asked to cross-reference its generated answer against the retrieved context, and if the confidence score is low or the context is insufficient, the system is instructed to return a fallback response rather than guessing.",
+                "follow_up_recommendation": "FOLLOW_UP",
+                "feedback": "Your answer was far too brief for a technical interview, especially given your stated experience with RAG and LangChain. Relying solely on system prompts is insufficient for high-stakes environments like vehicle functions. You need to demonstrate an understanding of the RAG pipeline (retrieval, augmentation, and generation) and how to handle different data modalities (structured sensor data vs. unstructured documentation). Focus on providing concrete architectural strategies rather than high-level concepts."
+            },
+            "timestamp": "2026-12-11T22:08:28.094906"
+        }
+    ]
+}

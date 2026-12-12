@@ -1,0 +1,54 @@
+{
+    "session_id": "20261211_221227",
+    "status": "COMPLETED",
+    "start_time": "2026-12-11T22:12:55.411223",
+    "end_time": "2026-12-11T22:14:28.069869",
+    "max_questions": 10,
+    "questions_asked": 2,
+    "covered_topics": [
+        "Retrieval-Augmented Generation (RAG) and System Architecture",
+        "Machine Learning Pipelines and Data Preprocessing"
+    ],
+    "remaining_topics": [
+        "Python",
+        "Generative AI",
+        "Large Language Models (LLMs)",
+        "Retrieval Augmented Generation (RAG)",
+        "Algorithm Design",
+        "Machine Learning Pipelines",
+        "Data Preprocessing",
+        "CI/CD Pipelines",
+        "Vector Databases"
+    ],
+    "average_score": 0.0,
+    "interview_history": [
+        {
+            "question_number": 1,
+            "question": "In your recent work with RAG-based AI agents, you utilized LangChain and ChromaDB to build retrieval-augmented workflows. Given our focus on GenAI for vehicle functions, how would you optimize the retrieval process if you needed to incorporate real-time, high-frequency vehicle sensor data into an LLM's context window, and what specific challenges would you anticipate regarding latency and data relevance?",
+            "topic": "Retrieval-Augmented Generation (RAG) and System Architecture",
+            "answer": "ok go to the next question",
+            "evaluation": {
+                "scores": {
+                    "technical_correctness": 0,
+                    "completeness": 0,
+                    "practical_understanding": 0,
+                    "communication_clarity": 0
+                },
+                "overall_score": 0,
+                "strengths": [],
+                "missing_concepts": [
+                    "Real-time data streaming (e.g., Kafka, MQTT)",
+                    "Time-series data handling vs. static vector embeddings",
+                    "Latency optimization (e.g., caching, edge processing, summarization)",
+                    "Data relevance (e.g., windowing, temporal filtering, importance sampling)",
+                    "System architecture for high-frequency sensor ingestion"
+                ],
+                "technical_mistakes": [],
+                "improved_answer": "To handle high-frequency sensor data in a RAG pipeline, I would move away from standard vector database indexing for raw sensor streams. Instead, I would implement a tiered architecture: 1) A streaming layer (e.g., Kafka) to ingest and aggregate sensor data into meaningful temporal windows. 2) A dual-path retrieval system: static knowledge (manuals/specs) in the vector DB, and a real-time 'state' cache (Redis) for current sensor values. 3) For latency, I would use function calling or tool-use patterns to fetch the current vehicle state directly rather than embedding it. Challenges include 'context staleness'—where the sensor data changes faster than the LLM can process—and the need for temporal filtering to ensure the LLM only receives relevant state changes rather than noise.",
+                "follow_up_recommendation": "FOLLOW_UP",
+                "feedback": "The candidate provided no answer to the technical question. Given the candidate's CV shows relevant experience with time-series data at HERE Technologies and RAG implementation, this was a missed opportunity to demonstrate how those two domains intersect. In an interview setting, refusing to answer or skipping a question without explanation is a significant red flag regarding communication and professional engagement."
+            },
+            "timestamp": "2026-12-11T22:14:06.826988"
+        }
+    ]
+}

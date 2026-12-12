@@ -1,0 +1,59 @@
+{
+    "session_id": "20261211_230333",
+    "status": "COMPLETED",
+    "start_time": "2026-12-11T23:03:37.394339",
+    "end_time": "2026-12-11T23:04:49.127260",
+    "max_questions": 10,
+    "questions_asked": 2,
+    "covered_topics": [
+        "Retrieval-Augmented Generation (RAG) and Time-Series Data Integration",
+        "Spatio-temporal Data Analysis"
+    ],
+    "remaining_topics": [
+        "Python",
+        "Generative AI",
+        "Large Language Models (LLMs)",
+        "Retrieval-Augmented Generation (RAG)",
+        "LangChain",
+        "Vector Databases",
+        "Data Mining",
+        "Algorithm Design",
+        "Vehicle Function Development"
+    ],
+    "average_score": 4.0,
+    "interview_history": [
+        {
+            "question_number": 1,
+            "question": "In your work as a Student Assistant, you implemented RAG-based agents using LangChain and ChromaDB. Given the job's focus on vehicle functions and GenAI, how would you adapt your RAG architecture to handle high-frequency, time-series sensor data—similar to the vehicle probe data you processed at HERE Technologies—to provide context-aware responses for an in-vehicle AI assistant?",
+            "topic": "Retrieval-Augmented Generation (RAG) and Time-Series Data Integration",
+            "answer": "I would process high frequency sensor data using time series pipeline aggregating readings into a meaningful events and I would combine vector search and time based and metadata filtering in Cromer DB",
+            "evaluation": {
+                "scores": {
+                    "technical_correctness": 5,
+                    "completeness": 3,
+                    "practical_understanding": 4,
+                    "communication_clarity": 4
+                },
+                "overall_score": 4,
+                "strengths": [
+                    "Correctly identifies the need for data aggregation/summarization before ingestion.",
+                    "Recognizes the importance of combining vector search with metadata filtering."
+                ],
+                "missing_concepts": [
+                    "Lack of discussion on state management (how to handle the 'current' vehicle state vs. historical context).",
+                    "No mention of specialized time-series databases or hybrid architectures (e.g., using a time-series DB for raw data and a vector DB for semantic context).",
+                    "Missing discussion on windowing strategies (sliding windows) for real-time inference.",
+                    "No mention of how to handle the high-frequency nature of the data (e.g., downsampling or feature extraction).",
+                    "Lack of consideration for latency requirements in an in-vehicle environment."
+                ],
+                "technical_mistakes": [
+                    "The candidate implies that ChromaDB is sufficient for high-frequency time-series data without addressing its limitations regarding time-series indexing and high-write throughput."
+                ],
+                "improved_answer": "To handle high-frequency sensor data for an in-vehicle AI, I would implement a tiered architecture. First, I would use a stream processing layer (like Kafka or a sliding window buffer) to aggregate raw sensor data into meaningful 'state snapshots' or event summaries, as raw high-frequency data is too noisy for LLM context. I would store these summaries in a vector database for semantic retrieval, while keeping the raw time-series data in a specialized time-series database (like InfluxDB or TimescaleDB). For the RAG pipeline, I would use metadata filtering in the vector store to constrain retrieval to specific time ranges or vehicle states, and use a tool-calling approach where the LLM can query the time-series database directly for precise historical metrics when needed, rather than relying solely on vector embeddings.",
+                "follow_up_recommendation": "FOLLOW_UP",
+                "feedback": "Your answer touches on the right high-level concepts (aggregation and metadata filtering), but it is too brief for a technical interview. Given your experience at HERE Technologies, I expected a more detailed explanation of how you would bridge the gap between raw sensor streams and the semantic requirements of an LLM. You should focus more on the architectural trade-offs, such as how to handle real-time latency and why a single vector database might not be the optimal tool for raw time-series storage."
+            },
+            "timestamp": "2026-12-11T23:04:32.462015"
+        }
+    ]
+}

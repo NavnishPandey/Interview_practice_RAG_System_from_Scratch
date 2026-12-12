@@ -1,0 +1,24 @@
+{
+    "session_id": "20261211_213152",
+    "status": "COMPLETED",
+    "start_time": "2026-12-11T21:32:14.682029",
+    "end_time": "2026-12-11T21:32:47.388867",
+    "max_questions": 10,
+    "questions_asked": 1,
+    "covered_topics": [
+        "Retrieval-Augmented Generation (RAG) and System Architecture"
+    ],
+    "remaining_topics": [
+        "Python",
+        "Generative AI",
+        "Large Language Models (LLMs)",
+        "Retrieval Augmented Generation (RAG)",
+        "Algorithm Design",
+        "Machine Learning Pipelines",
+        "CI/CD Pipelines",
+        "Data Preprocessing",
+        "Vector Databases"
+    ],
+    "average_score": 0,
+    "interview_history": []
+}

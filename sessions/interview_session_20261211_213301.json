@@ -1,0 +1,53 @@
+{
+    "session_id": "20261211_213301",
+    "status": "COMPLETED",
+    "start_time": "2026-12-11T21:33:16.536075",
+    "end_time": "2026-12-11T21:33:44.795922",
+    "max_questions": 10,
+    "questions_asked": 2,
+    "covered_topics": [
+        "Retrieval-Augmented Generation (RAG) and System Architecture",
+        "Machine Learning Pipelines and Data Preprocessing"
+    ],
+    "remaining_topics": [
+        "Python",
+        "Generative AI",
+        "Large Language Models (LLMs)",
+        "Retrieval Augmented Generation (RAG)",
+        "Algorithm Design",
+        "Machine Learning Pipelines",
+        "CI/CD Pipelines",
+        "Data Preprocessing"
+    ],
+    "average_score": 0.0,
+    "interview_history": [
+        {
+            "question_number": 1,
+            "question": "In your recent work with RAG-based AI agents, you utilized LangChain and ChromaDB to build retrieval-augmented workflows. Given our focus on GenAI for vehicle functions, how would you optimize the retrieval process if you needed to incorporate real-time, high-frequency vehicle sensor data into an LLM's context window, and what specific challenges would you anticipate regarding latency and data relevance?",
+            "topic": "Retrieval-Augmented Generation (RAG) and System Architecture",
+            "answer": "hello how are you",
+            "evaluation": {
+                "scores": {
+                    "technical_correctness": 0,
+                    "completeness": 0,
+                    "practical_understanding": 0,
+                    "communication_clarity": 0
+                },
+                "overall_score": 0,
+                "strengths": [],
+                "missing_concepts": [
+                    "Real-time data ingestion strategies (e.g., message queues like Kafka/MQTT)",
+                    "Vector database limitations for high-frequency streaming data",
+                    "Context window management and token efficiency",
+                    "Latency mitigation techniques (e.g., caching, summarization, or stateful agents)",
+                    "Data relevance filtering/prioritization for sensor telemetry"
+                ],
+                "technical_mistakes": [],
+                "improved_answer": "To handle high-frequency vehicle sensor data in a RAG workflow, I would avoid direct vector database insertion for raw telemetry. Instead, I would implement a two-tier architecture: 1) A fast-access cache (e.g., Redis) to maintain the 'current state' of the vehicle, and 2) A summarization or feature-extraction layer that converts raw sensor streams into semantic summaries before they are injected into the LLM context. To manage latency, I would use asynchronous processing to update the context window and implement a sliding window or temporal filtering to ensure only the most relevant, recent data is provided to the model. Challenges include the 'noise' inherent in high-frequency data, which requires robust preprocessing to ensure the LLM doesn't hallucinate based on transient sensor spikes, and the overhead of constant context updates.",
+                "follow_up_recommendation": "FOLLOW_UP",
+                "feedback": "The candidate provided no answer to the technical question, responding only with a social greeting. This is a failure to engage with the interview process. Given the candidate's CV shows relevant experience with time-series data and RAG, they should have been able to discuss the architectural challenges of bridging real-time telemetry with LLM context windows."
+            },
+            "timestamp": "2026-12-11T21:33:35.620787"
+        }
+    ]
+}

@@ -1,0 +1,5 @@
+__pycache__
+.env
+env
+vector_db
+interview_results
